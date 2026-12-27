@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VIKRAM SCORE BOARD V7.3</title>
+<style>
+:root{--page:#090910;--panel:#171522;--line:#39324f;--muted:#aaa5bd;--white:#fbf9ff;--accent:#a78bfa;--gold:#ff9b54}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--page);color:#fff;font-family:Arial,Helvetica,sans-serif}body{overflow:hidden}button,input,select{font:inherit}button{cursor:pointer}
+#home{height:100dvh;overflow:auto;padding:18px;background:radial-gradient(ellipse at 12% 0%,#38245c 0,transparent 36%),radial-gradient(ellipse at 90% 10%,#542b38 0,transparent 32%),linear-gradient(145deg,#090910,#14111e 55%,#090910)}.editor{max-width:1180px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.heading h1{margin:0;font-size:clamp(24px,4vw,35px)}.brand-mark{font-size:clamp(24px,4vw,36px);font-weight:950;letter-spacing:-1px;color:#f7fbff}.brand-mark span{color:#a78bfa}.brand-mark b{color:#ffad70;font-size:.72em;letter-spacing:1.3px}.brand-chip{border:1px solid #a78bfa66;background:#a78bfa1a;color:#d8c8ff;border-radius:999px;padding:8px 12px;font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap}.muted,.note{color:var(--muted);font-size:13px;line-height:1.5;margin-top:6px}
+.panel{background:linear-gradient(145deg,#211b31ee,#15121fef);border:1px solid #49395f;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 12px 32px #0005,inset 0 1px #ffffff08;backdrop-filter:blur(12px)}.panel h2{font-size:17px;margin:0 0 14px}.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label{font-size:13px;color:#cbd0da;font-weight:600}
+input[type=text],input[type=number],select{width:100%;min-width:0;background:#100e19;color:#f4f8ff;border:1px solid #514267;border-radius:11px;padding:11px 12px;outline:none;transition:.18s}input:focus,select:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa2b}
+select{appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dce5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+input[type=color]{width:100%;height:42px;border:1px solid #454c5c;border-radius:10px;background:#11141c;padding:5px;cursor:pointer}
+.file-wrap{position:relative;display:flex;align-items:center;gap:10px;min-width:0}.file-wrap input{width:100%;min-width:0;font-size:12px;color:#cbd0da;background:#11141c;border:1px dashed #51596a;border-radius:10px;padding:9px}
+.file-preview{display:flex;align-items:center;gap:9px;min-height:42px;color:#8f99aa;font-size:12px}.file-preview img{width:58px;height:48px;object-fit:cover;border-radius:9px;border:1px solid #ffffff30}
+.teams-editor{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}.team-edit{border:1px solid #4a3b61;border-top:4px solid var(--c);border-radius:15px;padding:13px;background:linear-gradient(145deg,#211a31,#15121f);min-width:0;box-shadow:0 7px 20px #0003}.team-edit h3{margin:0 0 10px;font-size:16px}.team-edit .field{margin:10px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{border:1px solid #ffffff20;border-radius:12px;padding:12px 20px;font-weight:850;letter-spacing:.3px;transition:transform .15s,filter .15s;box-shadow:0 8px 18px #0003}.btn:active{transform:scale(.98)}.play{background:linear-gradient(120deg,#a78bfa,#8be6d9);color:#07131e;min-width:170px;box-shadow:0 6px 22px #a78bfa33}.secondary{background:linear-gradient(120deg,#382b4a,#211a30);color:#f4f8ff}
+.range-row{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px;align-items:center}.range-row input[type=range]{width:100%;accent-color:#c4a8ff}.range-row input[type=number]{padding:9px}.style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini-preview{margin-top:8px;min-height:112px;border:1px solid #4a3b61;border-radius:13px;background:linear-gradient(145deg,#100e19,#241b35);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:10px;overflow:hidden}.mini-preview span,.mini-preview small{font-size:10px;color:#9eb1c8;font-weight:800;letter-spacing:.7px}.mini-preview strong{font-weight:950;line-height:1;color:#ffad70}.mini-preview img{object-fit:cover;border:2px solid #a78bfa;max-width:100%;max-height:100%;transition:all .15s}
+.preview-shell{background:#0e0c14;border:1px solid #493b5c;border-radius:15px;padding:10px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 9px}.preview-head strong{font-size:14px}.preview-head span{font-size:11px;color:#9da7b8}.game-preview{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#111;display:grid;grid-template-columns:repeat(var(--count,2),minmax(0,1fr));}
+.preview-team{min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;background-size:cover;background-position:center;border-right:1px solid #0003;overflow:hidden}.preview-team:last-child{border:0}.preview-avatar{width:var(--avatar,40px);height:var(--avatar,40px);object-fit:cover;border-radius:10px;border:1px solid #ffffff88}.preview-name{font-weight:700;font-size:clamp(8px,1.5vw,15px);text-align:center;max-width:95%;overflow-wrap:anywhere;text-shadow:0 1px 4px #0008}.preview-score{font-weight:900;line-height:1;font-size:var(--score,clamp(30px,7vw,75px));font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #0005}.preview-timer{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#241d30;border-radius:0 0 9px 9px;padding:4px 12px;font-size:clamp(9px,1.6vw,16px);font-weight:800;z-index:2}
+#game{display:none;position:fixed;inset:0;background:#111;overflow:hidden;user-select:none;touch-action:manipulation}#arena{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--count,2),minmax(0,1fr))}
+.team-zone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;color:white;background-size:cover;background-position:center;overflow:hidden;cursor:pointer;border-right:2px solid #0002}.team-zone:last-child{border:0}.team-zone:before{content:"";position:absolute;inset:0;background:#0001;pointer-events:none}.team-zone:active{filter:brightness(1.09)}
+.avatar{position:relative;width:var(--avatar-size,clamp(58px,11vh,112px));height:var(--avatar-size,clamp(58px,11vh,112px));border-radius:var(--image-radius,12%);object-fit:cover;margin-bottom:10px;border:2px solid #ffffff80}.team-name{position:relative;font-size:clamp(15px,2.7vw,32px);font-weight:700;text-align:center;max-width:92%;overflow-wrap:anywhere;text-shadow:0 2px 5px #0005}.big-score{position:relative;font-size:var(--score-size,clamp(76px,20vh,220px));font-weight:900;line-height:1;margin-top:16px;font-variant-numeric:tabular-nums;text-shadow:0 2px 5px #0002}
+.center-ui{position:absolute;z-index:5;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;max-width:95vw}.timerbar{pointer-events:auto;background:#292929;border-radius:0 0 15px 15px;padding:5px 9px 6px;display:flex;align-items:center;gap:5px;box-shadow:0 5px 18px #0002}.timer{font-size:clamp(17px,2.6vh,26px);font-weight:800;letter-spacing:.3px;font-variant-numeric:tabular-nums;min-width:68px;text-align:center}.ctrl{border:0;background:transparent;color:#fff;font-size:clamp(16px,2.3vh,21px);padding:2px}.back-inline{font-size:clamp(18px,2.3vh,22px)!important;line-height:1;padding:2px 5px!important;border-right:1px solid #ffffff30!important;margin-right:2px}
+.overlay{position:absolute;z-index:10;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;text-align:center}.dialog{background:linear-gradient(145deg,#251d36,#14101f);border:1px solid #594477;border-radius:20px;padding:24px;min-width:min(86vw,340px);box-shadow:0 22px 70px #0009}.dialog h2{color:#ffad70}.dialog h2{margin:0 0 9px}.dialog p{color:#ddd}#pauseShade{position:absolute;z-index:7;inset:0;background:#0005;display:none;align-items:center;justify-content:center;pointer-events:none;font-size:clamp(25px,5vw,48px);font-weight:800}
+@media(orientation:portrait){#game{position:fixed;inset:auto;left:100vw;top:0;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:top left;overflow:hidden}}
+@media(max-width:760px){#home{padding:12px}.settings{grid-template-columns:1fr 1fr}.teams-editor{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.style-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.settings,.teams-editor{grid-template-columns:1fr}.panel{padding:13px}}
+
+/* V7 premium graphite / violet / ember finish */
+.panel{background:linear-gradient(145deg,#211b30f2,#15121ff5);border-color:#49395f;box-shadow:0 18px 45px #0007,inset 0 1px #ffffff0c}
+.team-edit{background:linear-gradient(145deg,#251d36,#171321);border-color:#514267}
+.btn{border-radius:14px;letter-spacing:.6px}
+.play{background:linear-gradient(115deg,#c4a8ff,#ffad70);color:#171020;box-shadow:0 8px 28px #a78bfa40}
+.secondary{background:linear-gradient(115deg,#403253,#241d30);border-color:#68537d}
+input[type=text],input[type=number],select{background:#100e19;border-color:#514267}
+input[type=color]{background:#100e19;border-color:#514267}
+.file-wrap input,.file-preview img{border-color:#65517e}
+.range-row input[type=range]{accent-color:#b99bff}
+.mini-preview{background:linear-gradient(145deg,#100e19,#241b35);border-color:#514267}
+.preview-shell{background:#100e19;border-color:#514267}
+.preview-timer,.timerbar{background:linear-gradient(120deg,#302540,#171321);border:1px solid #5b4772}
+.dialog{background:linear-gradient(145deg,#251d36,#14101f);border-color:#695183}
+.score-hit{position:absolute;left:0;width:100%;z-index:4;background:transparent;cursor:pointer;touch-action:manipulation}
+.score-up{top:0;height:70%}
+.score-down{bottom:0;height:30%}
+.team-zone:before{z-index:0}
+.avatar,.team-name,.big-score{z-index:1;pointer-events:none}
+.preview-avatar{flex:0 0 auto;box-shadow:0 5px 16px #0006}
+.preview-name{font-weight:850;line-height:1.08}
+@media(hover:hover){.score-up:hover,.score-down:hover{background:transparent}}
+
+/* V7.1 BUBBLE HOME — large, bold, easy-to-read controls */
+#home{padding:16px;background:radial-gradient(circle at 12% 2%,#4a2b70 0,transparent 34%),radial-gradient(circle at 95% 15%,#713b42 0,transparent 30%),linear-gradient(145deg,#080910,#171326 58%,#0a0a12)}
+.heading{padding:8px 4px 14px}.heading h1,.brand-mark{font-weight:1000}.brand-mark{letter-spacing:-.8px}.muted{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#d9c8ff}
+.panel{border-radius:24px;padding:18px;background:linear-gradient(145deg,#29203bfa,#171321fa);border:1px solid #72558c;box-shadow:0 14px 34px #0008,inset 0 2px 0 #ffffff12}
+.panel h2{font-size:20px;font-weight:1000;letter-spacing:.3px;margin-bottom:16px;color:#fff}
+.field label{font-size:15px;font-weight:950;color:#fff;letter-spacing:.15px}
+input[type=text],input[type=number],select{min-height:48px;border-radius:16px;border:2px solid #66517e;background:linear-gradient(145deg,#171321,#282039);font-size:16px;font-weight:850;padding:12px 14px;box-shadow:inset 0 2px 7px #0005}
+select{padding-right:42px}input[type=color]{height:50px;border-radius:15px;border:2px solid #66517e}
+.file-wrap input,.team-edit input[type=file]{min-height:48px;border:2px dashed #80669b;border-radius:16px;background:#191524;padding:10px;font-size:13px;font-weight:800}
+.team-edit{border-radius:21px;border:1px solid #80669b;border-top:5px solid var(--c);padding:16px;background:linear-gradient(145deg,#302541,#191523);box-shadow:0 10px 25px #0006}
+.team-edit h3{font-size:19px;font-weight:1000;letter-spacing:.4px}
+.btn{min-height:52px;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:1000;letter-spacing:.7px}
+.play{background:linear-gradient(115deg,#d6bdff,#ffb47c);color:#171020;box-shadow:0 9px 28px #c19bff55}
+.secondary{background:linear-gradient(115deg,#503d68,#292038)}
+.range-row input[type=number]{font-size:16px;font-weight:950;text-align:center;border-radius:14px}
+.range-row input[type=range]{height:28px;accent-color:#d2b5ff}
+.mini-preview{border-radius:20px;border:2px solid #66517e;background:radial-gradient(circle at 50% 0%,#46325e,#171321 72%);min-height:118px}
+.mini-preview span,.mini-preview small{font-size:11px;font-weight:950;letter-spacing:1px;color:#d4c3ee}
+.preview-shell{border-radius:18px;padding:9px}.preview-head strong{font-size:16px;font-weight:1000;letter-spacing:.5px}
+.preview-team{padding:4px}.preview-name{font-weight:1000;text-shadow:0 2px 5px #000c}.preview-score{font-weight:1000}
+.file-preview{font-size:13px;font-weight:850;color:#eee4ff}
+.note{font-size:13px;font-weight:800}
+@media(max-width:760px){#home{padding:11px}.panel{padding:15px;border-radius:21px}.panel h2{font-size:19px}.field label{font-size:15px}.heading{align-items:flex-start;gap:8px}.brand-chip{font-size:9px;padding:7px 9px}}
+
+/* V7.2 — fully custom bubble pickers (no browser-native dropdown popups) */
+.native-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important}
+.bubble-trigger{width:100%;min-height:58px;border:2px solid #8e70b5;border-radius:999px;padding:12px 18px;background:radial-gradient(circle at 18% 0%,#5c407b,#21182f 70%);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:18px;font-weight:1000;letter-spacing:.5px;box-shadow:0 8px 22px #0005,inset 0 1px #ffffff25;transition:transform .16s,border-color .16s,filter .16s}
+.bubble-trigger:active{transform:scale(.98)}.bubble-trigger b{font-size:24px;color:#ffbd83}
+.picker-overlay{position:fixed;z-index:1000;inset:0;background:#05040bd9;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+.picker-overlay.open{display:flex;animation:pickerFade .16s ease-out}
+.picker-dialog{width:min(100%,520px);max-height:min(82dvh,680px);overflow:auto;border:1px solid #8a6aa9;border-radius:28px;padding:20px;background:radial-gradient(circle at 12% 0%,#51356d 0,transparent 43%),linear-gradient(145deg,#251a36,#100e19 75%);box-shadow:0 25px 90px #000c,inset 0 1px #ffffff20;animation:pickerPop .2s ease-out}
+.picker-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.picker-top small{font-size:10px;font-weight:950;letter-spacing:2px;color:#d5b9f7}.picker-top h2{font-size:23px;font-weight:1000;letter-spacing:.4px;margin:5px 0 0;color:#fff}
+.picker-close{width:42px;height:42px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff12;color:#fff;font-size:28px;line-height:1;font-weight:700}
+.picker-bubbles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.picker-option{min-height:78px;border:2px solid #70578b;border-radius:22px;background:linear-gradient(145deg,#38294d,#1b1627);color:#f8f1ff;font-size:22px;font-weight:1000;box-shadow:0 7px 16px #0005,inset 0 1px #ffffff18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:.15s}
+.picker-option small{font-size:10px;letter-spacing:1px;font-weight:900;color:#c9b6dd}
+.picker-option.selected{border-color:#ffc08c;background:linear-gradient(145deg,#b17be0,#f3a66e);color:#1c1228;box-shadow:0 0 0 3px #f6b77c2a,0 8px 24px #0006}
+.picker-option.selected small{color:#33203f}
+.picker-foot{text-align:center;margin-top:17px;color:#c7b4dc;font-size:11px;font-weight:950;letter-spacing:1.6px}
+@keyframes pickerFade{from{opacity:0}to{opacity:1}}@keyframes pickerPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:420px){.picker-dialog{padding:17px;border-radius:24px}.picker-bubbles{gap:9px}.picker-option{min-height:70px;font-size:20px;border-radius:19px}.picker-top h2{font-size:20px}}
+
+/* V7.3 — mobile focus stability + polished upload image dialog */
+.file-input-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important}
+.upload-trigger{width:100%;min-height:66px;display:flex;align-items:center;gap:12px;padding:10px 13px;border:1.5px solid #735994;border-radius:18px;background:radial-gradient(circle at 12% 0%,#513568,#20182e 70%);color:#fff;text-align:left;box-shadow:0 8px 20px #0005,inset 0 1px #ffffff18;transition:.16s}
+.upload-trigger:active{transform:scale(.985);border-color:#ffc08c}.upload-icon{width:40px;height:40px;flex:0 0 40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#c49aff,#ffb47e);color:#21142c;font-size:27px;font-weight:900;box-shadow:0 5px 14px #0005}.upload-trigger>span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}.upload-trigger b{font-size:14px;font-weight:1000;letter-spacing:.7px}.upload-trigger small{font-size:11px;color:#d5c4e9;font-weight:800}.upload-arrow{margin-left:auto;color:#ffbd83;font-size:22px;font-weight:900}.file-preview{min-height:0;margin-top:6px}.file-preview:empty{display:none}.file-preview img{width:54px;height:54px;border-radius:13px;object-fit:cover;border:2px solid #a78bfa}
+.upload-overlay{position:fixed;z-index:1200;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:#05040be8;backdrop-filter:blur(14px)}.upload-overlay.open{display:flex;animation:pickerFade .16s ease-out}.upload-dialog{width:min(100%,460px);padding:20px;border:1px solid #8a6aa9;border-radius:28px;background:radial-gradient(circle at 12% 0%,#51356d 0,transparent 45%),linear-gradient(145deg,#251a36,#100e19 75%);box-shadow:0 25px 90px #000c,inset 0 1px #ffffff20;animation:pickerPop .2s ease-out}.upload-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.upload-top small{font-size:10px;font-weight:950;letter-spacing:2px;color:#d5b9f7}.upload-top h2{font-size:22px;font-weight:1000;margin:5px 0 0}.upload-drop{min-height:220px;border:2px dashed #80659d;border-radius:23px;background:#100d1bbd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px;text-align:center}.upload-preview{width:132px;height:132px;border-radius:22px;border:1px solid #bda1e4;background:linear-gradient(145deg,#3a2b50,#171221);display:grid;place-items:center;overflow:hidden;color:#d9c4f7;font-size:52px;font-weight:300;box-shadow:0 10px 28px #0007}.upload-preview img{width:100%;height:100%;object-fit:cover}.upload-drop strong{font-size:14px;font-weight:950}.upload-drop small{font-size:10px;letter-spacing:1.4px;color:#bca9d0;font-weight:900}.upload-actions{display:flex;gap:10px;margin-top:16px}.upload-actions button{flex:1;min-width:0}.upload-actions .secondary{border:1px solid #80659d}.upload-actions button:disabled{opacity:.35;filter:grayscale(1)}
+/* Keep the editing cursor from reopening the mobile keyboard when touching a control. */
+input[type=range],input[type=color],button,select{touch-action:manipulation}
+@media(max-width:420px){.upload-dialog{padding:16px;border-radius:24px}.upload-drop{min-height:200px}.upload-preview{width:118px;height:118px}}
+
+</style></head>
+<body>
+<section id="home"><main class="editor">
+<div class="heading"><div><div class="brand-mark">V<span>IKRAM</span> <b>SCORE BOARD</b></div><div class="muted">MATCH SETUP</div></div><div class="brand-chip">VIKRAM • LIVE</div></div>
+<div class="panel"><h2>Match Settings</h2><div class="settings">
+<div class="field"><label>NUMBER OF TEAMS</label><select id="teamCount" class="native-hidden"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select><button type="button" class="bubble-trigger" id="teamPickerBtn"><span id="teamPickerValue">2 TEAMS</span><b>⌄</b></button></div>
+<div class="field"><label>MATCH TIMER</label><select id="timerMode" class="native-hidden"><option value="60">1 Minute</option><option value="300">5 Minutes</option><option value="600">10 Minutes</option><option value="unlimited">Unlimited</option><option value="custom">Custom Timer</option></select><button type="button" class="bubble-trigger" id="timerPickerBtn"><span id="timerPickerValue">1 MINUTE</span><b>⌄</b></button></div>
+<div class="field" id="customWrap" style="display:none"><label for="customMinutes">Custom time (minutes)</label><input id="customMinutes" type="number" min=".1" step=".1" value="2"></div>
+</div></div>
+<div class="panel"><h2>Team Customization</h2><div class="teams-editor" id="teamsEditor"></div></div>
+<div class="panel"><h2>Scoreboard Controls</h2><div class="style-grid">
+<div class="field"><label for="scoreSizeRange">Score Text Size</label><div class="range-row"><input id="scoreSizeRange" type="range" min="70" max="300" value="190"><input id="scoreSizeNumber" type="number" min="70" max="300" value="190"></div><div class="mini-preview"><span>TEXT PREVIEW</span><strong id="textSizePreview">500</strong><small>Score number size</small></div></div>
+<div class="field"><label for="teamNameSizeRange">Team Name Text Size</label><div class="range-row"><input id="teamNameSizeRange" type="range" min="12" max="64" value="32"><input id="teamNameSizeNumber" type="number" min="12" max="64" value="32"></div><div class="mini-preview"><span>NAME PREVIEW</span><strong id="teamNameSizePreview" style="font-size:32px;color:#f5eaff">TEAM A</strong><small>Team name size</small></div></div>
+<div class="field"><label for="avatarSizeRange">Team Image Size</label><div class="range-row"><input id="avatarSizeRange" type="range" min="40" max="180" value="88"><input id="avatarSizeNumber" type="number" min="40" max="180" value="88"></div><div class="mini-preview image-mini"><span>IMAGE SIZE PREVIEW</span><img id="imageSizePreview" alt="Team image preview" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27 viewBox=%270 0 120 120%27%3E%3Crect width=%27120%27 height=%27120%27 rx=%2718%27 fill=%27%2319d3c5%27/%3E%3Ccircle cx=%2760%27 cy=%2743%27 r=%2720%27 fill=%27%230b1523%27/%3E%3Cpath d=%27M20 108c3-25 18-38 40-38s37 13 40 38%27 fill=%27%230b1523%27/%3E%3C/svg%3E"><small>Image dimensions</small></div></div>
+<div class="field"><label for="radiusRange">Image Corner Roundness</label><div class="range-row"><input id="radiusRange" type="range" min="0" max="50" value="12"><input id="radiusNumber" type="number" min="0" max="50" value="12"></div><div class="mini-preview image-mini"><span>ROUNDNESS PREVIEW</span><img id="radiusPreview" alt="Corner roundness preview" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Crect width=%27120%27 height=%27120%27 fill=%27%23f7bd57%27/%3E%3Cpath d=%27M20 20h80v80H20z%27 fill=%27%230b1523%27/%3E%3C/svg%3E"><small>Corner radius</small></div></div>
+</div></div>
+<div class="panel"><div class="preview-head"><strong>FULL GAME PREVIEW</strong></div><div class="preview-shell"><div class="game-preview" id="gamePreview"><div class="preview-timer" id="previewTimer">01:00</div></div></div></div>
+<div class="panel"><div class="actions"><button class="btn play" id="playBtn">▶ PLAY GAME</button></div></div>
+</main></section>
+<div class="upload-overlay" id="uploadOverlay" aria-hidden="true"><div class="upload-dialog" role="dialog" aria-modal="true"><div class="upload-top"><div><small>VIKRAM SCORE BOARD</small><h2 id="uploadTitle">UPLOAD IMAGE</h2></div><button type="button" class="picker-close" id="uploadClose" aria-label="Close">×</button></div><div class="upload-drop" id="uploadDrop"><div class="upload-preview" id="uploadPreview"><span>＋</span></div><strong id="uploadStatus">Choose an image for your team</strong><small>JPG · PNG · WEBP</small></div><input id="uploadFile" class="file-input-hidden" type="file" accept="image/*"><div class="upload-actions"><button type="button" class="btn secondary" id="uploadRemove">REMOVE</button><button type="button" class="btn play" id="uploadChoose">CHOOSE IMAGE</button></div></div></div>
+<div class="picker-overlay" id="pickerOverlay" aria-hidden="true"><div class="picker-dialog" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="picker-top"><div><small>VIKRAM SCORE BOARD</small><h2 id="pickerTitle">SELECT OPTION</h2></div><button type="button" class="picker-close" id="pickerClose" aria-label="Close">×</button></div><div class="picker-bubbles" id="pickerBubbles"></div><div class="picker-foot" id="pickerFoot">TAP TO SELECT</div></div></div>
+<section id="game"><div id="arena"></div><div class="center-ui"><div class="timerbar"><button class="ctrl back-inline" id="backBtn" aria-label="Back to home">‹</button><button class="ctrl" id="pauseBtn">Ⅱ</button><div class="timer" id="clock">01:00</div><button class="ctrl" id="restartBtn">↻</button></div></div><div id="pauseShade">PAUSED</div><div class="overlay" id="result"><div class="dialog"><h2 id="resultTitle">Match Over</h2><p id="resultText"></p><button class="btn play" id="resultBack">BACK TO HOME</button></div></div></section>
+<script>
+const $=id=>document.getElementById(id),palette=['#2196ed','#f23830','#21a675','#8b5cf6','#f59e0b','#ec4899','#14b8a6','#64748b','#84cc16','#0ea5e9','#d946ef','#78716c'];
+const STORE='vikramScoreBoard_v7';
+let configs=[],scores=[],remaining=60,total=60,unlimited=false,running=false,ended=false,tick=null,scoreSize=190,avatarSize=88,imageRadius=12,teamNameSize=32;
+function def(i){return{name:`Team ${String.fromCharCode(65+i)}`,color:palette[i%palette.length],scoreColor:'#ffffff',startScore:0,photo:'',bg:''}}
+function saveState(){try{const state={version:8,configs,teamCount:$('teamCount').value,timerMode:$('timerMode').value,customMinutes:$('customMinutes').value,scoreSize,avatarSize,imageRadius,teamNameSize,matchScores:scores};localStorage.setItem(STORE,JSON.stringify(state))}catch(e){alert('Browser storage is full. Remove a large photo or clear unused site data to save changes.')}}
+function loadState(){try{const raw=localStorage.getItem(STORE)||localStorage.getItem('vikramScoreBoard_v6');if(!raw)return false;const s=JSON.parse(raw);configs=Array.isArray(s.configs)?s.configs:[];configs.forEach(t=>{if(t.startScore===undefined)t.startScore=0;if(!t.scoreColor)t.scoreColor='#ffffff'});$('teamCount').value=String(Math.min(12,Math.max(2,Number(s.teamCount)||2)));$('timerMode').value=s.timerMode||'60';$('customMinutes').value=s.customMinutes||'2';scoreSize=Number(s.scoreSize)||190;avatarSize=Number(s.avatarSize)||88;imageRadius=Number.isFinite(Number(s.imageRadius))?Number(s.imageRadius):12;teamNameSize=Number(s.teamNameSize)||32;scores=Array.isArray(s.matchScores)?s.matchScores:[];return true}catch(e){return false}}
+function renderEditors(){let n=+$('teamCount').value;while(configs.length<n)configs.push(def(configs.length));configs=configs.slice(0,n);$('teamsEditor').innerHTML='';configs.forEach((t,i)=>{if(!t.scoreColor)t.scoreColor='#ffffff';let c=document.createElement('div');c.className='team-edit';c.style.setProperty('--c',t.color);c.innerHTML=`<h3>Team ${i+1}</h3>
+<div class="field"><label>Team Name</label><input type="text" maxlength="32" data-k="name"></div>
+<div class="field"><label>Starting Score</label><input type="number" min="0" max="99999999" step="1" data-k="startScore" placeholder="0"></div>
+<div class="field"><label>TEAM PHOTO</label><button type="button" class="upload-trigger" data-upload="photo"><span class="upload-icon">＋</span><span><b>UPLOAD IMAGE</b><small data-upload-label="photo">Add team photo</small></span><span class="upload-arrow">↗</span></button><div class="file-preview" data-preview="photo"></div><input class="file-input-hidden" type="file" accept="image/*" data-k="photo"></div>
+<div class="two"><div class="field"><label>Background Color</label><input type="color" data-k="color"></div><div class="field"><label>Score Text Color</label><input type="color" data-k="scoreColor"></div></div>
+<div class="field"><label>CUSTOM BACKGROUND</label><button type="button" class="upload-trigger" data-upload="bg"><span class="upload-icon">＋</span><span><b>UPLOAD IMAGE</b><small data-upload-label="bg">Add background image</small></span><span class="upload-arrow">↗</span></button><div class="file-preview" data-preview="bg"></div><input class="file-input-hidden" type="file" accept="image/*" data-k="bg"></div>`;
+let name=c.querySelector('[data-k=name]'),startScore=c.querySelector('[data-k=startScore]'),color=c.querySelector('[data-k=color]'),scoreCol=c.querySelector('[data-k=scoreColor]');
+name.value=t.name;startScore.value=Number(t.startScore)||0;color.value=t.color;scoreCol.value=t.scoreColor;
+startScore.oninput=()=>{t.startScore=Math.max(0,Math.floor(Number(startScore.value)||0));updatePreview();saveState()};
+name.oninput=()=>{t.name=name.value;updatePreview();saveState()};
+color.oninput=()=>{t.color=color.value;c.style.setProperty('--c',t.color);updatePreview();saveState()};
+scoreCol.oninput=()=>{t.scoreColor=scoreCol.value;updatePreview();saveState()};
+['photo','bg'].forEach(k=>{let inp=c.querySelector(`[data-k=${k}]`),pv=c.querySelector(`[data-preview=${k}]`),btn=c.querySelector(`[data-upload=${k}]`),lab=c.querySelector(`[data-upload-label=${k}]`);if(t[k]){showFilePreview(pv,t[k],k==='photo'?'Team photo uploaded':'Background uploaded');lab.textContent='IMAGE UPLOADED · CHANGE'}btn.onclick=()=>openUpload(i,k);inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;compressImage(f,k==='photo'?900:1500,k==='photo'?.84:.78,data=>{t[k]=data;showFilePreview(pv,data,f.name);lab.textContent='IMAGE UPLOADED · CHANGE';updatePreview();saveState();updateUploadDialog()})}});
+$('teamsEditor').appendChild(c)});updatePreview()}
+function showFilePreview(el,src,label){el.innerHTML='';let im=document.createElement('img');im.src=src;let tx=document.createElement('span');tx.textContent=label;el.append(im,tx)}
+let uploadTarget=null;
+function openUpload(index,key){uploadTarget={index,key};const t=configs[index];$('uploadTitle').textContent=key==='photo'?'TEAM PHOTO':'BACKGROUND IMAGE';$('uploadStatus').textContent=t[key]?'Image already uploaded · You can change it':'Choose an image for your team';updateUploadDialog();$('uploadOverlay').classList.add('open');$('uploadOverlay').setAttribute('aria-hidden','false')}
+function updateUploadDialog(){if(!uploadTarget)return;const t=configs[uploadTarget.index],src=t[uploadTarget.key];const box=$('uploadPreview');box.innerHTML='';if(src){const im=document.createElement('img');im.src=src;im.alt='Selected image preview';box.appendChild(im);$('uploadStatus').textContent='IMAGE READY · TAP CHOOSE IMAGE TO REPLACE'}else{const sp=document.createElement('span');sp.textContent='＋';box.appendChild(sp);$('uploadStatus').textContent='Choose an image for your team'}$('uploadRemove').disabled=!src}
+function closeUpload(){ $('uploadOverlay').classList.remove('open');$('uploadOverlay').setAttribute('aria-hidden','true');$('uploadFile').value='';uploadTarget=null}
+$('uploadChoose').onclick=()=>$('uploadFile').click();$('uploadClose').onclick=closeUpload;$('uploadOverlay').addEventListener('click',e=>{if(e.target===$('uploadOverlay'))closeUpload()});$('uploadRemove').onclick=()=>{if(!uploadTarget)return;const {index,key}=uploadTarget;configs[index][key]='';const card=$('teamsEditor').children[index],pv=card.querySelector(`[data-preview=${key}]`),lab=card.querySelector(`[data-upload-label=${key}]`);pv.innerHTML='';lab.textContent=key==='photo'?'Add team photo':'Add background image';updatePreview();saveState();updateUploadDialog()};$('uploadFile').onchange=()=>{const f=$('uploadFile').files&&$('uploadFile').files[0];if(!f||!uploadTarget)return;const {index,key}=uploadTarget;compressImage(f,key==='photo'?900:1500,key==='photo'?.84:.78,data=>{configs[index][key]=data;const card=$('teamsEditor').children[index],pv=card.querySelector(`[data-preview=${key}]`),lab=card.querySelector(`[data-upload-label=${key}]`);showFilePreview(pv,data,f.name);lab.textContent='IMAGE UPLOADED · CHANGE';updatePreview();saveState();updateUploadDialog()})};
+function compressImage(file,max,quality,cb){if(!file.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);cb(canvas.toDataURL('image/jpeg',quality))};img.src=r.result};r.readAsDataURL(file)}
+function updatePreview(){
+const preview=$('gamePreview');preview.style.setProperty('--count',configs.length);preview.innerHTML='';
+let timer=document.createElement('div');timer.className='preview-timer';
+timer.textContent=$('timerMode').value==='unlimited'?'∞':$('timerMode').value==='custom'?`${$('customMinutes').value||2}:00`:({60:'01:00',300:'05:00',600:'10:00'}[$('timerMode').value]||'01:00');preview.appendChild(timer);
+configs.forEach(t=>{
+let z=document.createElement('div');z.className='preview-team';z.style.backgroundColor=t.color;
+if(t.bg)z.style.backgroundImage=`linear-gradient(#0002,#0002),url("${t.bg}")`;
+let im=document.createElement('img');im.className='preview-avatar';im.style.width=`${Math.max(20,avatarSize*.72)}px`;im.style.height=`${Math.max(20,avatarSize*.72)}px`;im.style.borderRadius=`${imageRadius}%`;im.alt=t.name+' team photo';im.src=t.photo||'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27 viewBox=%270 0 120 120%27%3E%3Crect width=%27120%27 height=%27120%27 rx=%2718%27 fill=%27%233b3150%27/%3E%3Ccircle cx=%2760%27 cy=%2742%27 r=%2720%27 fill=%27%23d9c9ff%27/%3E%3Cpath d=%27M18 110c4-25 18-38 42-38s38 13 42 38%27 fill=%27%23d9c9ff%27/%3E%3C/svg%3E';z.appendChild(im);
+let nm=document.createElement('div');nm.className='preview-name';nm.textContent=t.name;nm.style.fontSize=`clamp(8px,${teamNameSize/2}px,${teamNameSize}px)`;z.appendChild(nm);
+let sc=document.createElement('div');sc.className='preview-score';sc.textContent=Number(t.startScore)||0;sc.style.color=t.scoreColor;sc.style.fontSize=`clamp(25px,${scoreSize/2.7}px,${scoreSize/1.8}px)`;z.appendChild(sc);preview.appendChild(z)
+});
+$('teamNameSizePreview').style.fontSize=`clamp(14px,${Math.min(48,teamNameSize*.8)}px,48px)`;
+$('textSizePreview').style.fontSize=`clamp(24px,${Math.min(64,scoreSize*.28)}px,64px)`;
+$('textSizePreview').textContent='500';
+$('imageSizePreview').style.width=`${Math.max(38,Math.min(112,avatarSize))}px`;
+$('imageSizePreview').style.height=`${Math.max(38,Math.min(112,avatarSize))}px`;
+$('imageSizePreview').style.borderRadius=`${imageRadius}%`;
+$('radiusPreview').style.width='86px';$('radiusPreview').style.height='86px';$('radiusPreview').style.borderRadius=`${imageRadius}%`;
+}
+
+function bindSize(rangeId,numId,key,min,max){const r=$(rangeId),n=$(numId);function set(v){v=Math.min(max,Math.max(min,Number(v)||min));r.value=n.value=v;if(key==='scoreSize')scoreSize=v;else if(key==='avatarSize')avatarSize=v;else if(key==='teamNameSize')teamNameSize=v;else imageRadius=v;updatePreview();saveState()}r.oninput=()=>set(r.value);n.oninput=()=>set(n.value);set(key==='scoreSize'?scoreSize:key==='avatarSize'?avatarSize:key==='teamNameSize'?teamNameSize:imageRadius)}
+function load(input,cb){compressImage(input.files[0],1200,.82,cb)}
+$('teamCount').onchange=()=>{renderEditors();updatePickerLabels();saveState()};$('timerMode').onchange=()=>{$('customWrap').style.display=$('timerMode').value==='custom'?'block':'none';updatePreview();updatePickerLabels();saveState()};$('customMinutes').oninput=()=>{updatePreview();saveState()};
+
+function updatePickerLabels(){
+const count=+$('teamCount').value||2;$('teamPickerValue').textContent=count+' TEAMS';
+const mode=$('timerMode').value;
+const labels={'60':'1 MINUTE','300':'5 MINUTES','600':'10 MINUTES','unlimited':'UNLIMITED','custom':'CUSTOM TIME'};
+$('timerPickerValue').textContent=labels[mode]||'1 MINUTE';
+}
+function closePicker(){$('pickerOverlay').classList.remove('open');$('pickerOverlay').setAttribute('aria-hidden','true')}
+function openPicker(kind){
+const isTeam=kind==='team', current=isTeam?$('teamCount').value:$('timerMode').value;
+$('pickerTitle').textContent=isTeam?'SELECT TEAMS':'SELECT MATCH TIME';
+$('pickerFoot').textContent=isTeam?'CHOOSE NUMBER OF TEAMS':'CHOOSE MATCH DURATION';
+const wrap=$('pickerBubbles');wrap.innerHTML='';
+const items=isTeam?Array.from({length:11},(_,i)=>({value:String(i+2),main:String(i+2),sub:'TEAMS'})):[
+{value:'60',main:'1 MIN',sub:'QUICK MATCH'},{value:'300',main:'5 MIN',sub:'STANDARD'},{value:'600',main:'10 MIN',sub:'LONG MATCH'},{value:'unlimited',main:'∞',sub:'UNLIMITED'},{value:'custom',main:'CUSTOM',sub:'SET YOUR TIME'}
+];
+items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='picker-option'+(item.value===current?' selected':'');b.innerHTML=`<span>${item.main}</span><small>${item.sub}</small>`;b.onclick=()=>{
+if(isTeam){$('teamCount').value=item.value;$('teamCount').dispatchEvent(new Event('change'))}
+else{$('timerMode').value=item.value;$('timerMode').dispatchEvent(new Event('change'))}
+updatePickerLabels();closePicker();
+};wrap.appendChild(b)});
+$('pickerOverlay').classList.add('open');$('pickerOverlay').setAttribute('aria-hidden','false')
+}
+$('teamPickerBtn').onclick=()=>openPicker('team');
+$('timerPickerBtn').onclick=()=>openPicker('timer');
+$('pickerClose').onclick=closePicker;
+$('pickerOverlay').addEventListener('click',e=>{if(e.target===$('pickerOverlay'))closePicker()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePicker()});
+function clockText(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function updateClock(){$('clock').textContent=unlimited?'∞':clockText(remaining)}function updateScores(){configs.forEach((t,i)=>{let a=$('score'+i);if(a)a.textContent=scores[i]});saveState()}
+function stop(){running=false;if(tick){clearInterval(tick);tick=null}$('pauseBtn').textContent='▶';$('pauseShade').style.display='flex'}function start(){if(running||ended)return;running=true;$('pauseBtn').textContent='Ⅱ';$('pauseShade').style.display='none';if(unlimited)return;tick=setInterval(()=>{remaining=Math.max(0,remaining-1);updateClock();if(!remaining)finish()},1000)}
+function finish(){ended=true;stop();let max=Math.max(...scores),w=configs.filter((t,i)=>scores[i]===max);$('resultTitle').textContent=w.length===1?'Winner: '+w[0].name:'Match Draw';$('resultText').textContent=configs.map((t,i)=>`${t.name}: ${scores[i]}`).join(' | ');$('result').style.display='flex'}
+function arena(){$('arena').style.setProperty('--count',configs.length);$('arena').innerHTML='';$('arena').style.setProperty('--score-size',`clamp(76px,${scoreSize/9.5}vh,${scoreSize}px)`);$('arena').style.setProperty('--avatar-size',`${avatarSize}px`);$('arena').style.setProperty('--image-radius',`${imageRadius}%`);configs.forEach((t,i)=>{let z=document.createElement('div');z.className='team-zone';z.style.backgroundColor=t.color;if(t.bg)z.style.backgroundImage=`linear-gradient(#0001,#0001),url("${t.bg}")`;if(t.photo){let im=document.createElement('img');im.className='avatar';im.style.borderRadius=`${imageRadius}%`;im.src=t.photo;z.appendChild(im)}let nm=document.createElement('div');nm.className='team-name';nm.textContent=t.name;nm.style.fontSize=`clamp(12px,${teamNameSize}px,64px)`;z.appendChild(nm);let sc=document.createElement('div');sc.className='big-score';sc.id='score'+i;sc.style.color=t.scoreColor||'#fff';sc.textContent=Number(t.startScore)||0;z.appendChild(sc);let up=document.createElement('div');up.className='score-hit score-up';up.setAttribute('aria-label','Add one point');up.onclick=e=>{e.stopPropagation();if(running&&!ended){scores[i]++;updateScores()}};let down=document.createElement('div');down.className='score-hit score-down';down.setAttribute('aria-label','Subtract one point');down.onclick=e=>{e.stopPropagation();if(running&&!ended){scores[i]=Math.max(0,scores[i]-1);updateScores()}};z.append(up,down);$('arena').appendChild(z)})}
+function launch(){saveState();let mode=$('timerMode').value;unlimited=mode==='unlimited';if(mode==='custom'){let v=parseFloat($('customMinutes').value);if(!Number.isFinite(v)||v<=0){alert('Please enter a valid custom timer.');return}total=Math.max(1,Math.round(v*60))}else total=unlimited?0:+mode;remaining=total;scores=configs.map(t=>Math.max(0,Math.floor(Number(t.startScore)||0)));ended=false;arena();updateClock();$('result').style.display='none';$('pauseShade').style.display='none';$('home').style.display='none';$('game').style.display='block';start()}
+function reset(){stop();localStorage.removeItem(STORE);configs=[def(0),def(1)];$('teamCount').value='2';$('timerMode').value='60';$('customMinutes').value='2';$('customWrap').style.display='none';scoreSize=190;avatarSize=88;imageRadius=12;teamNameSize=32;renderEditors();bindSize('scoreSizeRange','scoreSizeNumber','scoreSize',70,300);bindSize('avatarSizeRange','avatarSizeNumber','avatarSize',40,180);bindSize('teamNameSizeRange','teamNameSizeNumber','teamNameSize',12,64);bindSize('radiusRange','radiusNumber','imageRadius',0,50);scores=[];remaining=60;total=60;unlimited=false;ended=false;$('result').style.display='none';saveState()}
+function back(){stop();$('game').style.display='none';$('home').style.display='block';$('result').style.display='none';saveState()}
+$('playBtn').onclick=launch;$('backBtn').onclick=back;$('resultBack').onclick=back;$('pauseBtn').onclick=()=>running?stop():start();$('restartBtn').onclick=()=>{stop();scores=configs.map(t=>Math.max(0,Math.floor(Number(t.startScore)||0)));remaining=total;ended=false;updateScores();updateClock();$('result').style.display='none';start()};
+// Mobile fix: when moving from a text field to sliders, upload buttons or other controls, blur the text field so the keyboard closes instead of stealing the screen.
+document.addEventListener('pointerdown',e=>{const active=document.activeElement;if(active&&active.matches('input[type=text],input[type=number],textarea')&&!e.target.closest('input[type=text],input[type=number],textarea')){const home=$('home'),scrollTop=home.scrollTop;active.blur();requestAnimationFrame(()=>{home.scrollTop=scrollTop})}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('uploadOverlay').classList.contains('open'))closeUpload()});
+if(!loadState()){configs=[def(0),def(1)]}renderEditors();updatePickerLabels();$('customWrap').style.display=$('timerMode').value==='custom'?'block':'none';bindSize('scoreSizeRange','scoreSizeNumber','scoreSize',70,300);bindSize('avatarSizeRange','avatarSizeNumber','avatarSize',40,180);bindSize('teamNameSizeRange','teamNameSizeNumber','teamNameSize',12,64);bindSize('radiusRange','radiusNumber','imageRadius',0,50);saveState();
+</script></body></html>
